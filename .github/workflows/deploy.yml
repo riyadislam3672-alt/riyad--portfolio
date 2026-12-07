@@ -1,4 +1,3 @@
-
 name: Deploy Portfolio to InfinityFree
 
 on:
@@ -14,7 +13,12 @@ jobs:
       - name: Get repository files
         uses: actions/checkout@v4
 
-      - name: Upload to InfinityFree
+      - name: Extract portfolio ZIP
+        run: |
+          mkdir -p site
+          unzip -o Futpolio.zip -d site
+
+      - name: Upload extracted website to InfinityFree
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -22,10 +26,5 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftp
           port: 21
-          local-dir: ./
+          local-dir: ./site/
           server-dir: /htdocs/
-          exclude: |
-            **/.git*
-            **/.github/**
-            **/Futpolio.zip
-            **/README.md
